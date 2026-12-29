@@ -589,14 +589,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oruga-ui/oruga-next@npm:^0.13.6":
-  version: 0.13.6
-  resolution: "@oruga-ui/oruga-next@npm:0.13.6"
+"@oruga-ui/oruga-next@npm:^0.14.8":
+  version: 0.14.8
+  resolution: "@oruga-ui/oruga-next@npm:0.14.8"
   dependencies:
-    vue-component-type-helpers: "npm:^3.3.3"
+    vue-component-type-helpers: "npm:^3.4.4"
   peerDependencies:
     vue: ^3.0.0
-  checksum: 10/414f264591f150ddf4580ee3d929999e1dde86a1b5685c9ae81102ab2c23c5ca0543f249ecce305add52761b523b1c01d46356f9dae88726d40e78b63de3bfa8
+  checksum: 10/9e998fe551b20731bcee860b23f682da93cc63a1c0901b4641c0e13fc3d306a4375b3261fcb0a52b73dc0d895c6b4d441a6c941af9bc4ae156b6f06786c4a0b9
   languageName: node
   linkType: hard
 
@@ -4043,7 +4043,7 @@ __metadata:
   resolution: "my-personal-web@workspace:."
   dependencies:
     "@fortawesome/fontawesome-free": "npm:^7.3.1"
-    "@oruga-ui/oruga-next": "npm:^0.13.6"
+    "@oruga-ui/oruga-next": "npm:^0.14.8"
     "@oruga-ui/theme-bulma": "npm:^0.9.1"
     "@supabase/supabase-js": "npm:^2.121.0"
     "@types/node": "npm:^26.6.3"
@@ -5479,10 +5479,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"vue-component-type-helpers@npm:^3.0.0, vue-component-type-helpers@npm:^3.3.3":
+"vue-component-type-helpers@npm:^3.0.0":
   version: 3.3.7
   resolution: "vue-component-type-helpers@npm:3.3.7"
   checksum: 10/57caf5f6dac97b877e122a4af22ed9ad3e59f2505d07e7f63fe75cbf238dee99b88f3368061a65c2852c78d1659c05cab44f69f020af7875d86b55b9c896e850
+  languageName: node
+  linkType: hard
+
+"vue-component-type-helpers@npm:^3.4.4":
+  version: 3.4.4
+  resolution: "vue-component-type-helpers@npm:3.4.4"
+  checksum: 10/ec94fd8266431f30102165de82ffc3d9f9cfce5d1f898bfe057075fb594dfc800c65623b97d649939e2b38ef08bf4f47dff8d651710b93a200bcedfe3563426e
   languageName: node
   linkType: hard
 
