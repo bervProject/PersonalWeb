@@ -1,0 +1,26 @@
+@page "/educations/new"
+@page "/educations/{Id:guid}"
+
+<ContentEditPage T="Education" Id="Id" EntityName="Education" ListHref="educations">
+    <Fields Context="c">
+        <MudTextField @bind-Value="c.Model.Degree" Label="Degree" Required="true"
+                      Error="@c.HasError(nameof(Education.Degree))" ErrorText="@c.Error(nameof(Education.Degree))" />
+        <MudTextField @bind-Value="c.Model.Institution" Label="Institution"
+                      Error="@c.HasError(nameof(Education.Institution))" ErrorText="@c.Error(nameof(Education.Institution))" />
+        <MudTextField @bind-Value="c.Model.Location" Label="Location"
+                      Error="@c.HasError(nameof(Education.Location))" ErrorText="@c.Error(nameof(Education.Location))" />
+        <MudTextField @bind-Value="c.Model.DateLabel" Label="Date label"
+                      Error="@c.HasError(nameof(Education.DateLabel))" ErrorText="@c.Error(nameof(Education.DateLabel))" />
+        <MudDatePicker Label="Start date" Date="@c.Model.StartDate?.UtcDateTime.Date"
+                       DateChanged="@(d => c.Model.StartDate = d is null ? null : new DateTimeOffset(DateTime.SpecifyKind(d.Value.Date, DateTimeKind.Utc)))"
+                       Error="@c.HasError(nameof(Education.StartDate))" ErrorText="@c.Error(nameof(Education.StartDate))" />
+        <MudTextField @bind-Value="c.Model.DepartmentLink" Label="Department link"
+                      Error="@c.HasError(nameof(Education.DepartmentLink))" ErrorText="@c.Error(nameof(Education.DepartmentLink))" />
+        <MudTextField @bind-Value="c.Model.Description" Label="Description" Lines="4" Sizing="InputSizing.Auto"
+                      Error="@c.HasError(nameof(Education.Description))" ErrorText="@c.Error(nameof(Education.Description))" />
+    </Fields>
+</ContentEditPage>
+
+@code {
+    [Parameter] public Guid? Id { get; set; }
+}

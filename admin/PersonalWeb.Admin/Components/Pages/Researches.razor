@@ -1,0 +1,11 @@
+@page "/researches"
+
+<ContentListPage T="Research" Title="Research" CreateHref="researches/new"
+                 EditHref="@(r => $"researches/{r.Id}")"
+                 SearchText="@(r => new[] { r.Title, r.PublishedLabel })"
+                 ItemLabel="@(r => r.Title)">
+    <Columns>
+        <PropertyColumn T="Research" TProperty="string" Property="r => r.Title" Title="Title" />
+        <PropertyColumn T="Research" TProperty="string?" Property="r => r.PublishedLabel" Title="Published" />
+    </Columns>
+</ContentListPage>

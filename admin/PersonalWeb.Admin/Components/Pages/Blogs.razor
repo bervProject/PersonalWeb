@@ -1,0 +1,12 @@
+﻿@page "/blogs"
+
+<ContentListPage T="Blog" Title="Blogs" CreateHref="blogs/new"
+                 EditHref="@(b => $"blogs/{b.Id}")"
+                 SearchText="@(b => new[] { b.Title, b.Link, b.Description })"
+                 ItemLabel="@(b => b.Title)">
+    <Columns>
+        <PropertyColumn T="Blog" TProperty="string" Property="b => b.Title" Title="Title" />
+        <PropertyColumn T="Blog" TProperty="string" Property="b => b.Link" Title="Link" />
+        <PropertyColumn T="Blog" TProperty="DateTimeOffset" Property="b => b.UpdatedAt" Title="Updated" Format="yyyy-MM-dd HH:mm" />
+    </Columns>
+</ContentListPage>

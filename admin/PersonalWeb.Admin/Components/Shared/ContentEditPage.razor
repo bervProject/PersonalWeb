@@ -1,0 +1,133 @@
+@typeparam T where T : ContentModel, new()
+@inject IContentRepository<T> Repository
+@inject FluentValidation.IValidator<T> Validator
+@inject NavigationManager Navigation
+@inject ISnackbar Snackbar
+
+<PageTitle>@PageHeading</PageTitle>
+
+<MudText Typo="Typo.h4" Class="mb-4">@PageHeading</MudText>
+
+<ErrorBanner Message="@_error" OnDismiss="@(() => { _error = null; })" />
+
+@if (_loading)
+{
+    <MudProgressLinear Indeterminate="true" aria-label="Loading" />
+}
+else if (_model is null)
+{
+    <MudAlert Severity="Severity.Warning">This item was not found.</MudAlert>
+    <MudButton Href="@ListHref" Class="mt-4">Back to list</MudButton>
+}
+else
+{
+    <MudPaper Class="pa-4">
+        <MudForm>
+            <MudStack Spacing="2">
+                @Fields(new ContentEditContext<T>(_model, _errors))
+            </MudStack>
+        </MudForm>
+        <MudStack Row="true" Class="mt-4">
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" Disabled="_saving" OnClick="SaveAsync">Save</MudButton>
+            <MudButton Href="@ListHref" Disabled="_saving">Cancel</MudButton>
+        </MudStack>
+    </MudPaper>
+}
+
+@code {
+    /// <summary>Id of the item to edit. Null creates a new item.</summary>
+    [Parameter] public Guid? Id { get; set; }
+
+    /// <summary>Entity name used in the heading, singular (for example "Blog").</summary>
+    [Parameter, EditorRequired] public string EntityName { get; set; } = string.Empty;
+
+    [Parameter, EditorRequired] public string ListHref { get; set; } = string.Empty;
+
+    /// <summary>The input fields. Bind to context.Model and show context.Error(nameof(...)).</summary>
+    [Parameter, EditorRequired] public RenderFragment<ContentEditContext<T>> Fields { get; set; } = default!;
+
+    /// <summary>Runs after validation passes and before the item is saved, for example to sanitize HTML.</summary>
+    [Parameter] public Action<T>? BeforeSave { get; set; }
+
+    private T? _model;
+    private Dictionary<string, string> _errors = new();
+    private bool _loading = true;
+    private bool _saving;
+    private string? _error;
+
+    private string PageHeading => Id is null ? $"New {EntityName}" : $"Edit {EntityName}";
+
+    private bool _initialized;
+    private Guid? _loadedId;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        // The parent re-renders on every field change (the bind callbacks target it), which
+        // passes a new Fields fragment. Only reload when the Id changes, or the edits are lost.
+        if (_initialized && _loadedId == Id)
+        {
+            return;
+        }
+
+        _initialized = true;
+        _loadedId = Id;
+        _loading = true;
+        _errors = new();
+        try
+        {
+            _model = Id is { } id ? await Repository.GetAsync(id) : new T();
+        }
+        catch (ContentStoreException ex)
+        {
+            _model = null;
+            _error = ex.Message;
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private async Task SaveAsync()
+    {
+        if (_model is null)
+        {
+            return;
+        }
+
+        var result = await Validator.ValidateAsync(_model);
+        // The first message per property wins; messages are shown next to the field.
+        _errors = result.Errors
+            .GroupBy(e => e.PropertyName)
+            .ToDictionary(g => g.Key, g => g.First().ErrorMessage);
+        if (!result.IsValid)
+        {
+            return;
+        }
+
+        _saving = true;
+        try
+        {
+            BeforeSave?.Invoke(_model);
+            if (Id is null)
+            {
+                await Repository.CreateAsync(_model);
+            }
+            else
+            {
+                await Repository.UpdateAsync(_model);
+            }
+
+            Snackbar.Add("Saved.", Severity.Success);
+            Navigation.NavigateTo(ListHref);
+        }
+        catch (ContentStoreException ex)
+        {
+            _error = ex.Message;
+        }
+        finally
+        {
+            _saving = false;
+        }
+    }
+}

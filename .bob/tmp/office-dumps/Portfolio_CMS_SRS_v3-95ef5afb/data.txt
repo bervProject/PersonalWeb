@@ -1,0 +1,73 @@
+[/body/p[1]] Software Requirements Specification (SRS) - v3
+[/body/p[2]] Professional Portfolio & Custom Content Management System
+[/body/p[3]] 1. Introduction
+[/body/p[4]] 1.1 Purpose
+[/body/p[5]] This document outlines the software requirements for a comprehensive digital portfolio and a bespoke Content Management System (CMS). The platform replaces static, markdown-based website workflows with a dynamic, robust backend application to showcase professional engineering expertise, speaking engagements, mentorship roles, and industry recognitions.
+[/body/p[6]] 1.2 Platform Goals
+[/body/p[7]] • Centralize professional identity as a Software Engineer.
+[/body/p[8]] • Prominently feature AWS Community Builder and IBM Champion (HashiCorp Tools) designations prominently throughout the user interface.
+[/body/p[9]] • Provide a secure, intuitive custom CMS dashboard to manage content without code alterations.
+[/body/p[10]] • Ensure a highly reusable, decoupled architecture utilizing modern, strongly-typed languages.
+[/body/p[11]] 2. System Architecture & Technologies
+[/body/p[12]] The system utilizes a decoupled, API-first architecture designed for modularity and component reusability.
+[/body/p[13]] • Frontend App: Built strictly in TypeScript (e.g., using Next.js, Angular, or React) for a strongly-typed, component-driven UI that safely consumes the backend API.
+[/body/p[14]] • Backend API & CMS: A robust RESTful API developed in GoLang or .NET, ensuring high concurrency, type safety, modular packages/DLLs, and scalability.
+[/body/p[15]] • Database: A relational database (e.g., PostgreSQL or SQL Server) optimized for structured CMS payloads.
+[/body/p[16]] • Infrastructure: Deployed via AWS (highlighting AWS engineering capabilities) and provisioned using HashiCorp Terraform to enforce Infrastructure as Code (IaC) and module reuse.
+[/body/p[17]] 3. Functional Requirements
+[/body/p[18]] 3.1 Backend (Custom CMS)
+[/body/p[19]] • Content Modules: UI and API endpoints to Create, Read, Update, and Delete (CRUD) records for Work Experience, Tech Projects, and Open Source Contributions.
+[/body/p[20]] • Event & Speaking Management: Dedicated module to track speaking engagements, presentations, and conferences (e.g., AWS Summits, TechXchange).
+[/body/p[21]] • Mentorship Tracking: Structured fields to log and manage advisor roles and guidance programs (e.g., Google Summer of Code, Dicoding, Coding Camp).
+[/body/p[22]] • Blog Editor: A rich-text authoring tool to write and publish native blog posts, fully replacing markdown files. Should also include aggregator endpoints for dev.to publications.
+[/body/p[23]] • API Reusability: A clear interface contract defined via OpenAPI (Swagger) designed so that the exact same CMS endpoints can be reused by web clients, potential mobile apps, or CLI tools.
+[/body/p[24]] 3.2 Frontend (Public Portfolio)
+[/body/p[25]] • TypeScript Components: Strict adoption of TS interfaces for UI components (buttons, cards, layout wrappers, API service layers) to maximize code reuse across different views.
+[/body/p[26]] • Hero Profile: Immediate visibility of core roles: Software Engineer, AWS Community Builder, and IBM Champion.
+[/body/p[27]] • Dynamic Portfolios: Real-time fetching of project data, work experience, and speaking history from the custom CMS API.
+[/body/p[28]] • Responsive Design: Fluid layouts adapting seamlessly to mobile, tablet, and desktop environments.
+[/body/p[29]] 4. Non-Functional Requirements
+[/body/p[30]] • Maintainability: Both GoLang/.NET backend and TypeScript frontend must adhere to SOLID principles, dependency injection, and comprehensive linting rules.
+[/body/p[31]] • Performance: Sub-200ms backend API response times; high scores on Core Web Vitals for the frontend.
+[/body/p[32]] • Infrastructure Reusability: Terraform infrastructure code must be abstracted into reusable modules for easy staging and production environment replication.
+[/body/p[33]] 5. Database Schema Design (Relational Core)
+[/body/p[34]] The following schema outlines the core entities required for the relational database (PostgreSQL/SQL Server) supporting the CMS API.
+[/body/p[35]] Users (Admin Accounts)
+[/body/tbl[1]] [Table: 6 rows]
+[/body/p[36]] 
+[/body/p[37]] Profiles (Global Config & Bio)
+[/body/tbl[2]] [Table: 6 rows]
+[/body/p[38]] 
+[/body/p[39]] Work Experience (Employment History)
+[/body/tbl[3]] [Table: 10 rows]
+[/body/p[40]] 
+[/body/p[41]] Projects (Portfolio Entries)
+[/body/tbl[4]] [Table: 10 rows]
+[/body/p[42]] 
+[/body/p[43]] Engagements (Speaking & Mentorship)
+[/body/tbl[5]] [Table: 8 rows]
+[/body/p[44]] 
+[/body/p[45]] Publications (Articles & Blogs)
+[/body/tbl[6]] [Table: 8 rows]
+[/body/p[46]] 
+[/body/p[47]] 6. Authentication & Security Workflow
+[/body/p[48]] • Credential Verification: Admin submits email and password. The backend (GoLang/.NET) compares the input against the Argon2/Bcrypt hash stored in the Users table.
+[/body/p[49]] • Token Issuance: Upon success, the backend generates two tokens: a short-lived JWT Access Token returned in the JSON payload, and a long-lived Refresh Token set as an HttpOnly, Secure cookie to prevent XSS theft.
+[/body/p[50]] • Role-Based Middleware: Protected CMS routes (Create, Update, Delete) are wrapped in authorization middleware that decodes the JWT and checks for the "admin" role claim.
+[/body/p[51]] 7. OpenAPI (Swagger) Specification Overview
+[/body/p[52]] The REST API is documented via OpenAPI 3.0 to generate client SDKs and ensure TypeScript frontend alignment. Below are the core endpoint structures.
+[/body/p[53]] /api/v1/auth/login
+[/body/tbl[7]] [Table: 5 rows]
+[/body/p[54]] 
+[/body/p[55]] /api/v1/experience
+[/body/tbl[8]] [Table: 4 rows]
+[/body/p[56]] 
+[/body/p[57]] /api/v1/experience (Protected)
+[/body/tbl[9]] [Table: 5 rows]
+[/body/p[58]] 
+[/body/p[59]] /api/v1/projects
+[/body/tbl[10]] [Table: 4 rows]
+[/body/p[60]] 
+[/body/p[61]] /api/v1/engagements
+[/body/tbl[11]] [Table: 4 rows]
+[/body/p[62]]

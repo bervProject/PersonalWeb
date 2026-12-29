@@ -1,0 +1,13 @@
+@page "/experiences"
+
+<ContentListPage T="Experience" Title="Experience" CreateHref="experiences/new"
+                 EditHref="@(e => $"experiences/{e.Id}")"
+                 SearchText="@(e => new[] { e.Job, e.Department })"
+                 ItemLabel="@(e => e.Job)">
+    <Columns>
+        <PropertyColumn T="Experience" TProperty="string" Property="e => e.Job" Title="Job" />
+        <PropertyColumn T="Experience" TProperty="string" Property="e => e.Department" Title="Department" />
+        <PropertyColumn T="Experience" TProperty="DateTimeOffset" Property="e => e.StartDate" Title="Start" Format="yyyy-MM-dd" />
+        <PropertyColumn T="Experience" TProperty="DateTimeOffset?" Property="e => e.EndDate" Title="End" Format="yyyy-MM-dd" />
+    </Columns>
+</ContentListPage>

@@ -1,0 +1,19 @@
+@page "/researches/new"
+@page "/researches/{Id:guid}"
+
+<ContentEditPage T="Research" Id="Id" EntityName="Research" ListHref="researches">
+    <Fields Context="c">
+        <MudTextField @bind-Value="c.Model.Title" Label="Title" Required="true"
+                      Error="@c.HasError(nameof(Research.Title))" ErrorText="@c.Error(nameof(Research.Title))" />
+        <MudTextField @bind-Value="c.Model.PublishedLabel" Label="Published"
+                      Error="@c.HasError(nameof(Research.PublishedLabel))" ErrorText="@c.Error(nameof(Research.PublishedLabel))" />
+        <MudTextField @bind-Value="c.Model.AbstractUrl" Label="Abstract URL"
+                      Error="@c.HasError(nameof(Research.AbstractUrl))" ErrorText="@c.Error(nameof(Research.AbstractUrl))" />
+        <MudTextField @bind-Value="c.Model.PaperUrl" Label="Paper URL"
+                      Error="@c.HasError(nameof(Research.PaperUrl))" ErrorText="@c.Error(nameof(Research.PaperUrl))" />
+    </Fields>
+</ContentEditPage>
+
+@code {
+    [Parameter] public Guid? Id { get; set; }
+}

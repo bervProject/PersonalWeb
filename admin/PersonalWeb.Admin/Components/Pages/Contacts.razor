@@ -1,0 +1,12 @@
+﻿@page "/contacts"
+
+<ContentListPage T="Contact" Title="Contacts" CreateHref="contacts/new"
+                 EditHref="@(c => $"contacts/{c.Id}")"
+                 SearchText="@(c => new[] { c.Title, c.Address })"
+                 ItemLabel="@(c => c.Title)">
+    <Columns>
+        <PropertyColumn T="Contact" TProperty="string" Property="c => c.Title" Title="Title" />
+        <PropertyColumn T="Contact" TProperty="string" Property="c => c.Address" Title="Address" />
+        <PropertyColumn T="Contact" TProperty="DateTimeOffset" Property="c => c.UpdatedAt" Title="Updated" Format="yyyy-MM-dd HH:mm" />
+    </Columns>
+</ContentListPage>

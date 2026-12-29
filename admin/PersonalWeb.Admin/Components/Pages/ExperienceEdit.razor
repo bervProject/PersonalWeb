@@ -1,0 +1,32 @@
+@page "/experiences/new"
+@page "/experiences/{Id:guid}"
+
+<ContentEditPage T="Experience" Id="Id" EntityName="Experience" ListHref="experiences">
+    <Fields Context="c">
+        <MudTextField @bind-Value="c.Model.Job" Label="Job" Required="true"
+                      Error="@c.HasError(nameof(Experience.Job))" ErrorText="@c.Error(nameof(Experience.Job))" />
+        <MudTextField @bind-Value="c.Model.Department" Label="Department" Required="true"
+                      Error="@c.HasError(nameof(Experience.Department))" ErrorText="@c.Error(nameof(Experience.Department))" />
+        <MudTextField @bind-Value="c.Model.DepartmentLink" Label="Department link"
+                      Error="@c.HasError(nameof(Experience.DepartmentLink))" ErrorText="@c.Error(nameof(Experience.DepartmentLink))" />
+        <MudDatePicker Label="Start date" Required="true" Date="@StartDate(c.Model)"
+                       DateChanged="@(d => c.Model.StartDate = d is null ? default : ToUtc(d.Value))"
+                       Error="@c.HasError(nameof(Experience.StartDate))" ErrorText="@c.Error(nameof(Experience.StartDate))" />
+        <MudDatePicker Label="End date" Clearable="true" Date="@c.Model.EndDate?.UtcDateTime.Date"
+                       DateChanged="@(d => c.Model.EndDate = d is null ? null : ToUtc(d.Value))"
+                       Error="@c.HasError(nameof(Experience.EndDate))" ErrorText="@c.Error(nameof(Experience.EndDate))" />
+        <MudTextField @bind-Value="c.Model.Description" Label="Description" Lines="4" Sizing="InputSizing.Auto"
+                      Error="@c.HasError(nameof(Experience.Description))" ErrorText="@c.Error(nameof(Experience.Description))" />
+    </Fields>
+</ContentEditPage>
+
+@code {
+    [Parameter] public Guid? Id { get; set; }
+
+    // A new Experience has StartDate == default; show an empty picker until the user chooses a date.
+    private static DateTime? StartDate(Experience e) =>
+        e.StartDate == default ? null : e.StartDate.UtcDateTime.Date;
+
+    private static DateTimeOffset ToUtc(DateTime d) =>
+        new(DateTime.SpecifyKind(d.Date, DateTimeKind.Utc));
+}

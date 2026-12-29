@@ -1,0 +1,22 @@
+﻿@page "/certifications/new"
+@page "/certifications/{Id:guid}"
+
+<ContentEditPage T="Certification" Id="Id" EntityName="Certification" ListHref="certifications">
+    <Fields Context="c">
+        <MudTextField @bind-Value="c.Model.Name" Label="Name" Required="true"
+                      Error="@c.HasError(nameof(Certification.Name))" ErrorText="@c.Error(nameof(Certification.Name))" />
+        <MudDatePicker Label="Achieved date" Date="@c.Model.AchievedDate?.UtcDateTime"
+                       DateChanged="@(d => c.Model.AchievedDate = ToUtc(d))" Clearable="true" />
+        <MudDatePicker Label="Expiration" Date="@c.Model.Expiration?.UtcDateTime"
+                       DateChanged="@(d => c.Model.Expiration = ToUtc(d))" Clearable="true" />
+        <MudTextField @bind-Value="c.Model.Link" Label="Link"
+                      Error="@c.HasError(nameof(Certification.Link))" ErrorText="@c.Error(nameof(Certification.Link))" />
+    </Fields>
+</ContentEditPage>
+
+@code {
+    [Parameter] public Guid? Id { get; set; }
+
+    private static DateTimeOffset? ToUtc(DateTime? date) =>
+        date is { } d ? new DateTimeOffset(DateTime.SpecifyKind(d.Date, DateTimeKind.Utc)) : null;
+}

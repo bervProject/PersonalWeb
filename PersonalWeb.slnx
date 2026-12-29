@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/admin/">
+    <Project Path="admin/PersonalWeb.Admin.Tests/PersonalWeb.Admin.Tests.csproj" />
+    <Project Path="admin/PersonalWeb.Admin/PersonalWeb.Admin.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/PersonalWeb.Data/PersonalWeb.Data.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/PersonalWeb.Migrator.Tests/PersonalWeb.Migrator.Tests.csproj" />
+    <Project Path="tools/PersonalWeb.Migrator/PersonalWeb.Migrator.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,122 @@
+@typeparam T where T : ContentModel, new()
+@inject IContentRepository<T> Repository
+@inject IDialogService Dialogs
+@inject NavigationManager Navigation
+@inject ISnackbar Snackbar
+
+<PageTitle>@Title</PageTitle>
+
+<MudStack Row="true" AlignItems="AlignItems.Center" Class="mb-4">
+    <MudText Typo="Typo.h4">@Title</MudText>
+    <MudSpacer />
+    <MudButton Href="@CreateHref" Variant="Variant.Filled" Color="Color.Primary"
+               StartIcon="@Icons.Material.Filled.Add">New</MudButton>
+</MudStack>
+
+<ErrorBanner Message="@_error" OnDismiss="@(() => { _error = null; })" />
+
+<MudDataGrid T="T" Items="_items" Loading="_loading" SortMode="SortMode.Single"
+             QuickFilter="MatchesSearch" Hover="true" Dense="true">
+    <ToolBarContent>
+        <MudTextField @bind-Value="_search" Placeholder="Search" Adornment="Adornment.Start"
+                      AdornmentIcon="@Icons.Material.Filled.Search" Immediate="true"
+                      Clearable="true" Variant="Variant.Outlined" Margin="Margin.Dense" aria-label="Search" />
+    </ToolBarContent>
+    <Columns>
+        @Columns
+        <TemplateColumn Title="" Sortable="false" Filterable="false" CellStyle="text-align:right">
+            <CellTemplate>
+                <MudIconButton Icon="@Icons.Material.Filled.Edit" Size="Size.Small" Href="@EditHref(context.Item)"
+                               aria-label="Edit" />
+                <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="Size.Small" Color="Color.Error"
+                               aria-label="Delete" OnClick="@(() => DeleteAsync(context.Item))" />
+            </CellTemplate>
+        </TemplateColumn>
+    </Columns>
+    <NoRecordsContent>
+        @if (!_loading)
+        {
+            <MudStack AlignItems="AlignItems.Center" Class="pa-6">
+                <MudText>@(string.IsNullOrWhiteSpace(_search) ? $"No {Title.ToLowerInvariant()} yet." : "Nothing matches your search.")</MudText>
+                @if (string.IsNullOrWhiteSpace(_search))
+                {
+                    <MudButton Href="@CreateHref" Variant="Variant.Filled" Color="Color.Primary"
+                               StartIcon="@Icons.Material.Filled.Add">Create the first one</MudButton>
+                }
+            </MudStack>
+        }
+    </NoRecordsContent>
+    <PagerContent>
+        <MudDataGridPager T="T" />
+    </PagerContent>
+</MudDataGrid>
+
+@code {
+    /// <summary>Page heading, plural (for example "Blogs").</summary>
+    [Parameter, EditorRequired] public string Title { get; set; } = string.Empty;
+
+    /// <summary>Link to the create page.</summary>
+    [Parameter, EditorRequired] public string CreateHref { get; set; } = string.Empty;
+
+    /// <summary>Builds the link to the edit page for a row.</summary>
+    [Parameter, EditorRequired] public Func<T, string> EditHref { get; set; } = _ => string.Empty;
+
+    /// <summary>MudBlazor column definitions, for example PropertyColumn elements.</summary>
+    [Parameter, EditorRequired] public RenderFragment? Columns { get; set; }
+
+    /// <summary>Text values a search term is matched against (case-insensitive contains).</summary>
+    [Parameter, EditorRequired] public Func<T, IEnumerable<string?>> SearchText { get; set; } = _ => [];
+
+    /// <summary>Short label for a row used in the delete confirmation. Defaults to "this item".</summary>
+    [Parameter] public Func<T, string>? ItemLabel { get; set; }
+
+    private IReadOnlyList<T> _items = [];
+    private bool _loading = true;
+    private string? _error;
+    private string? _search;
+
+    protected override async Task OnInitializedAsync() => await LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        _loading = true;
+        try
+        {
+            _items = await Repository.ListAsync();
+            _error = null;
+        }
+        catch (ContentStoreException ex)
+        {
+            _error = ex.Message;
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private bool MatchesSearch(T item) =>
+        string.IsNullOrWhiteSpace(_search)
+        || SearchText(item).Any(v => v?.Contains(_search, StringComparison.OrdinalIgnoreCase) == true);
+
+    private async Task DeleteAsync(T item)
+    {
+        var label = ItemLabel?.Invoke(item) ?? "this item";
+        if (!await ConfirmDialog.ShowAsync(Dialogs, "Delete", $"Delete {label}? This cannot be undone."))
+        {
+            return;
+        }
+
+        try
+        {
+            await Repository.DeleteAsync(item.Id);
+            _items = _items.Where(i => i.Id != item.Id).ToList();
+            _error = null;
+            Snackbar.Add("Deleted.", Severity.Success);
+        }
+        catch (ContentStoreException ex)
+        {
+            _error = ex.Message;
+        }
+    }
+}

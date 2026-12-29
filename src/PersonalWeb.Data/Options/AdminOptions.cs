@@ -1,0 +1,8 @@
+namespace PersonalWeb.Data.Options;
+
+public sealed class AdminOptions
+{
+    public const string SectionName = "Admin";
+
+    public string[] AllowedEmails { get; set; } = [];
+}

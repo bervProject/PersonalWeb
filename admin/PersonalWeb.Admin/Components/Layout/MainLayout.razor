@@ -1,0 +1,58 @@
+@inherits LayoutComponentBase
+
+<MudThemeProvider @bind-IsDarkMode="_isDarkMode" Theme="_theme" />
+<MudPopoverProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
+
+<MudLayout>
+    <MudAppBar Elevation="1">
+        <MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" Edge="Edge.Start"
+                       aria-label="Toggle navigation menu" OnClick="ToggleDrawer" />
+        <MudText Typo="Typo.h6" Class="ml-2">PersonalWeb Admin</MudText>
+        <MudSpacer />
+        <MudIconButton Icon="@(_isDarkMode ? Icons.Material.Filled.LightMode : Icons.Material.Filled.DarkMode)"
+                       Color="Color.Inherit"
+                       aria-label="@(_isDarkMode ? "Switch to light theme" : "Switch to dark theme")"
+                       OnClick="ToggleTheme" />
+        <form method="post" action="/auth/logout" style="display:inline">
+            <AntiforgeryToken />
+            <MudButton ButtonType="ButtonType.Submit" Color="Color.Inherit"
+                       StartIcon="@Icons.Material.Filled.Logout">Sign out</MudButton>
+        </form>
+    </MudAppBar>
+
+    <MudDrawer @bind-Open="_drawerOpen" Variant="DrawerVariant.Responsive" Breakpoint="Breakpoint.Md" Elevation="1">
+        <MudNavMenu>
+            <MudNavLink Href="announcements" Icon="@Icons.Material.Filled.Campaign">Announcements</MudNavLink>
+            <MudNavLink Href="blogs" Icon="@Icons.Material.Filled.Article">Blogs</MudNavLink>
+            <MudNavLink Href="certifications" Icon="@Icons.Material.Filled.WorkspacePremium">Certifications</MudNavLink>
+            <MudNavLink Href="contacts" Icon="@Icons.Material.Filled.ContactMail">Contacts</MudNavLink>
+            <MudNavLink Href="educations" Icon="@Icons.Material.Filled.School">Education</MudNavLink>
+            <MudNavLink Href="experiences" Icon="@Icons.Material.Filled.Work">Experience</MudNavLink>
+            <MudNavLink Href="researches" Icon="@Icons.Material.Filled.Science">Research</MudNavLink>
+        </MudNavMenu>
+    </MudDrawer>
+
+    <MudMainContent>
+        <MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="my-4">
+            @Body
+        </MudContainer>
+    </MudMainContent>
+</MudLayout>
+
+<div id="blazor-error-ui" data-nosnippet>
+    An unhandled error has occurred.
+    <a href="." class="reload">Reload</a>
+    <span class="dismiss">🗙</span>
+</div>
+
+@code {
+    private readonly MudTheme _theme = new();
+    private bool _isDarkMode;
+    private bool _drawerOpen = true;
+
+    private void ToggleDrawer() => _drawerOpen = !_drawerOpen;
+
+    private void ToggleTheme() => _isDarkMode = !_isDarkMode;
+}
