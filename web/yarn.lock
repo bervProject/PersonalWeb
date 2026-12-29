@@ -1961,14 +1961,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"buefy@npm:^3.0.8":
-  version: 3.0.8
-  resolution: "buefy@npm:3.0.8"
+"buefy@npm:^3.3.3":
+  version: 3.3.3
+  resolution: "buefy@npm:3.3.3"
   dependencies:
     bulma: "npm:^1.0.4"
   peerDependencies:
     vue: ^3.0.0
-  checksum: 10/eea73176f338234e4e197c3b1392b33af39f9d443a7b7de4ea8cd7edd1656f81bda27fb599502ab08652c2bab1e31d0121c3262cbc59783dbfb6fa1113815dcf
+  checksum: 10/b320f8bd7cc025c7e614cd10c61b98d39da4862581645df3b1d1e19f2aeb2ae513c68a5634c0c94f630e83888fcd3f7b201a88510fbcc7eb4a48fe83812ad7c0
   languageName: node
   linkType: hard
 
@@ -4056,7 +4056,7 @@ __metadata:
     "@vueuse/core": "npm:^14.3.0"
     autoprefixer: "npm:^10.5.4"
     axios: "npm:^1.18.1"
-    buefy: "npm:^3.0.8"
+    buefy: "npm:^3.3.3"
     cypress: "npm:^16.1.1"
     eslint: "npm:^10.7.0"
     eslint-plugin-vue: "npm:^10.9.2"
