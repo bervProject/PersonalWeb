@@ -1,33 +1,54 @@
 # My Personal Web
 
-[![Deploy to DO](https://mp-assets1.sfo2.digitaloceanspaces.com/deploy-to-do/do-btn-blue.svg)](https://cloud.digitalocean.com/apps/new?repo=https://github.com/bervProject/my-personal-web/tree/master)
-
 [![ko-fi](https://www.ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/I2I2YXS8)
 
 ## Build Status
 
-| CircleCI | Node - Github Action | Docker - Github Action | License | CodeQL | Codecov |
-| :---: | :---: | :---: | :---: | :---: | :---: |
-| [![CircleCI](https://circleci.com/gh/bervProject/my-personal-web.svg?style=svg)](https://circleci.com/gh/bervProject/my-personal-web) | [![Node CI](https://github.com/bervProject/my-personal-web/actions/workflows/nodejs.yml/badge.svg)](https://github.com/bervProject/my-personal-web/actions/workflows/nodejs.yml) | [![Docker](https://github.com/bervProject/my-personal-web/actions/workflows/docker.yml/badge.svg)](https://github.com/bervProject/my-personal-web/actions/workflows/docker.yml) | [![FOSSA Status](https://app.fossa.io/api/projects/git%2Bgithub.com%2FbervProject%2Fmy-personal-web.svg?type=shield)](https://app.fossa.io/projects/git%2Bgithub.com%2FbervProject%2Fmy-personal-web?ref=badge_shield) | [![CodeQL](https://github.com/bervProject/my-personal-web/actions/workflows/codeql-analysis.yml/badge.svg)](https://github.com/bervProject/my-personal-web/actions/workflows/codeql-analysis.yml) | [![codecov](https://codecov.io/gh/bervProject/my-personal-web/branch/main/graph/badge.svg?token=GRGia1rHzf)](https://codecov.io/gh/bervProject/my-personal-web) |
+| Web workflow | CodeQL | License |
+| :---: | :---: | :---: |
+| [![Web](https://github.com/bervProject/PersonalWeb/actions/workflows/web.yml/badge.svg)](https://github.com/bervProject/PersonalWeb/actions/workflows/web.yml) | [![CodeQL](https://github.com/bervProject/PersonalWeb/actions/workflows/codeql-analysis.yml/badge.svg)](https://github.com/bervProject/PersonalWeb/actions/workflows/codeql-analysis.yml) | [![FOSSA Status](https://app.fossa.io/api/projects/git%2Bgithub.com%2FbervProject%2Fmy-personal-web.svg?type=shield)](https://app.fossa.io/projects/git%2Bgithub.com%2FbervProject%2Fmy-personal-web?ref=badge_shield) |
 
 ## About
 
-My Personal Web created by Bervianto Leo Pratama. Using Vue.js, Buefy & Bulma. Using Typecript as base script.
+The static site of my personal portfolio, created by Bervianto Leo Pratama. It uses Vue 3, Bulma (through Oruga), Vite, and strict TypeScript. Content is read from Supabase. The rest of the repository (admin, data library, migrator, database migrations) is described in the [root README](../README.md).
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    0[Database] --> A[API]
-    A --> B[Frontend - Vue]
-    A --> C[Frontend - Admin]
+    A[Supabase - PostgreSQL + RLS] -->|Data API, anon key, read-only| B[Web - Vue]
+    C[Admin - Blazor] -->|service-role key, server only| A
 ```
 
-## Next Roadmap
+The site queries the `api` schema through `@supabase/supabase-js` (`src/services/supabase.ts`). The `api` schema must be an exposed schema in Supabase. Never put the service-role key in this folder.
 
-- [x] Upgrade Vue.js
-- [ ] Increate Unit Test (55% Coverage)
-- [ ] Increate E2E Test (1-3 pages)
+## Configuration
+
+Copy `.env.example` to `.env.local` and set:
+
+| Variable | Purpose |
+| --- | --- |
+| `VITE_SUPABASE_URL` | Supabase project URL |
+| `VITE_SUPABASE_ANON_KEY` | Public anon key (read-only through Row Level Security) |
+
+Restart the dev server after changing them. Without these values the page is blank, because the Supabase client throws when it loads.
+
+## Development
+
+Run from this folder:
+
+```
+yarn install
+yarn dev        # dev server
+yarn test       # unit tests (Vitest)
+yarn lint       # ESLint
+yarn build      # type-check and production build
+yarn cy:run     # Cypress end-to-end tests
+```
+
+## Deployment
+
+The `web.yml` workflow lints, tests, and builds on pull requests. On push to `main` it publishes `dist` to the `gh-pages` branch. Set the `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` repository variables first.
 
 ## Release Notes
 

@@ -65,7 +65,7 @@ Startup fails with a message naming the missing key if a required value is absen
 
 ### Static site
 
-Set in `web/.env` for local work (see `web/.env.example`) and as GitHub repository **variables** for the deploy workflow:
+Set in `web/.env.local` for local work (copy `web/.env.example`; restart `yarn dev` after changes, because a missing value leaves the page blank) and as GitHub repository **variables** for the deploy workflow:
 
 - `VITE_SUPABASE_URL`
 - `VITE_SUPABASE_ANON_KEY`
