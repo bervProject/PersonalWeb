@@ -1,4 +1,4 @@
-﻿@page "/certifications/new"
+@page "/certifications/new"
 @page "/certifications/{Id:guid}"
 
 <ContentEditPage T="Certification" Id="Id" EntityName="Certification" ListHref="certifications">
@@ -11,6 +11,8 @@
                        DateChanged="@(d => c.Model.Expiration = ToUtc(d))" Clearable="true" />
         <MudTextField @bind-Value="c.Model.Link" Label="Link"
                       Error="@c.HasError(nameof(Certification.Link))" ErrorText="@c.Error(nameof(Certification.Link))" />
+        <MudTextField @bind-Value="c.Model.Source" Label="Source" />
+        <MudTextField @bind-Value="c.Model.SourceCertificationId" Label="Source certification ID" />
     </Fields>
 </ContentEditPage>
 

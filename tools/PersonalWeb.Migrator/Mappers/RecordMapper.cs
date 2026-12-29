@@ -106,6 +106,8 @@ public sealed class CertificationMapper : RecordMapper<Certification>
         model.AchievedDate = GetDate(record, "AchievedDate");
         model.Expiration = GetDate(record, "Expiration");
         model.Link = Link(GetString(record, "Link"), "Link", context);
+        model.Source = GetString(record, "Source");
+        model.SourceCertificationId = GetString(record, "SourceCertificationId");
     }
 }
 

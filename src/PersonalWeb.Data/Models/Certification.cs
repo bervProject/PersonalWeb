@@ -16,4 +16,8 @@ public class Certification : ContentModel
 
     [Column("link")]
     public string? Link { get; set; }
+    [Column("source")]
+    public string? Source { get; set; }
+    [Column("source_certification_id")]
+    public string? SourceCertificationId { get; set; }
 }

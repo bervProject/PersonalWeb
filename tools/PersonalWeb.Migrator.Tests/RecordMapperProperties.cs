@@ -136,7 +136,9 @@ public class RecordMapperProperties
         var achieved = PutDate(d, rng, "AchievedDate");
         var expiration = PutDate(d, rng, "Expiration");
         var link = PutOpt(d, rng, "Link", link: true);
-        return m => m.Name == name && m.AchievedDate == achieved && m.Expiration == expiration && m.Link == link;
+        var source = PutOpt(d, rng, "Source");
+        var sourceId = PutOpt(d, rng, "SourceCertificationId");
+        return m => m.Name == name && m.AchievedDate == achieved && m.Expiration == expiration && m.Link == link && m.Source == source && m.SourceCertificationId == sourceId;
     });
 
     /// Feature: supabase-reset, Property 5: Mapping preserves identity and fields (Contact)
