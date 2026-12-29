@@ -1,0 +1,19 @@
+@page "/announcements/new"
+@page "/announcements/{Id:guid}"
+@using PersonalWeb.Data.Services
+@inject IHtmlSanitizerService Sanitizer
+
+<ContentEditPage T="Announcement" Id="Id" EntityName="Announcement" ListHref="announcements"
+                 BeforeSave="SanitizeMain">
+    <Fields Context="c">
+        <MudTextField @bind-Value="c.Model.Main" Label="Content (HTML)" Lines="8" Sizing="InputSizing.Auto" Required="true"
+                      Error="@c.HasError(nameof(Announcement.Main))" ErrorText="@c.Error(nameof(Announcement.Main))" />
+    </Fields>
+</ContentEditPage>
+
+@code {
+    [Parameter] public Guid? Id { get; set; }
+
+    private void SanitizeMain(Announcement announcement) =>
+        announcement.Main = Sanitizer.Sanitize(announcement.Main);
+}

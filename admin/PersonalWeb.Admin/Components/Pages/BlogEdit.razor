@@ -1,0 +1,19 @@
+@page "/blogs/new"
+@page "/blogs/{Id:guid}"
+
+<ContentEditPage T="Blog" Id="Id" EntityName="Blog" ListHref="blogs">
+    <Fields Context="c">
+        <MudTextField @bind-Value="c.Model.Title" Label="Title" Required="true"
+                      Error="@c.HasError(nameof(Blog.Title))" ErrorText="@c.Error(nameof(Blog.Title))" />
+        <MudTextField @bind-Value="c.Model.Link" Label="Link" Required="true"
+                      Error="@c.HasError(nameof(Blog.Link))" ErrorText="@c.Error(nameof(Blog.Link))" />
+        <MudTextField @bind-Value="c.Model.Description" Label="Description" Lines="3" Sizing="InputSizing.Auto"
+                      Error="@c.HasError(nameof(Blog.Description))" ErrorText="@c.Error(nameof(Blog.Description))" />
+        <MudTextField @bind-Value="c.Model.Icon" Label="Icon"
+                      Error="@c.HasError(nameof(Blog.Icon))" ErrorText="@c.Error(nameof(Blog.Icon))" />
+    </Fields>
+</ContentEditPage>
+
+@code {
+    [Parameter] public Guid? Id { get; set; }
+}

@@ -1,0 +1,17 @@
+﻿@page "/contacts/new"
+@page "/contacts/{Id:guid}"
+
+<ContentEditPage T="Contact" Id="Id" EntityName="Contact" ListHref="contacts">
+    <Fields Context="c">
+        <MudTextField @bind-Value="c.Model.Title" Label="Title" Required="true"
+                      Error="@c.HasError(nameof(Contact.Title))" ErrorText="@c.Error(nameof(Contact.Title))" />
+        <MudTextField @bind-Value="c.Model.Address" Label="Address" Required="true"
+                      Error="@c.HasError(nameof(Contact.Address))" ErrorText="@c.Error(nameof(Contact.Address))" />
+        <MudTextField @bind-Value="c.Model.Icon" Label="Icon"
+                      Error="@c.HasError(nameof(Contact.Icon))" ErrorText="@c.Error(nameof(Contact.Icon))" />
+    </Fields>
+</ContentEditPage>
+
+@code {
+    [Parameter] public Guid? Id { get; set; }
+}

@@ -1,0 +1,12 @@
+﻿@page "/certifications"
+
+<ContentListPage T="Certification" Title="Certifications" CreateHref="certifications/new"
+                 EditHref="@(c => $"certifications/{c.Id}")"
+                 SearchText="@(c => new[] { c.Name, c.Link })"
+                 ItemLabel="@(c => c.Name)">
+    <Columns>
+        <PropertyColumn T="Certification" TProperty="string" Property="c => c.Name" Title="Name" />
+        <PropertyColumn T="Certification" TProperty="DateTimeOffset?" Property="c => c.AchievedDate" Title="Achieved" Format="yyyy-MM-dd" />
+        <PropertyColumn T="Certification" TProperty="DateTimeOffset?" Property="c => c.Expiration" Title="Expires" Format="yyyy-MM-dd" />
+    </Columns>
+</ContentListPage>

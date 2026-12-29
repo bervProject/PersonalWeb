@@ -1,0 +1,12 @@
+@page "/educations"
+
+<ContentListPage T="Education" Title="Education" CreateHref="educations/new"
+                 EditHref="@(e => $"educations/{e.Id}")"
+                 SearchText="@(e => new[] { e.Degree, e.Institution, e.Location, e.DateLabel })"
+                 ItemLabel="@(e => e.Degree)">
+    <Columns>
+        <PropertyColumn T="Education" TProperty="string" Property="e => e.Degree" Title="Degree" />
+        <PropertyColumn T="Education" TProperty="string?" Property="e => e.Institution" Title="Institution" />
+        <PropertyColumn T="Education" TProperty="DateTimeOffset?" Property="e => e.StartDate" Title="Start" Format="yyyy-MM-dd" />
+    </Columns>
+</ContentListPage>

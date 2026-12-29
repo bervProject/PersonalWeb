@@ -1,0 +1,12 @@
+﻿@page "/announcements"
+
+<ContentListPage T="Announcement" Title="Announcements" CreateHref="announcements/new"
+                 EditHref="@(a => $"announcements/{a.Id}")"
+                 SearchText="@(a => new[] { a.Main })"
+                 ItemLabel="@(_ => "this announcement")">
+    <Columns>
+        <PropertyColumn T="Announcement" TProperty="string" Property="a => a.Main" Title="Content"
+                        CellStyle="max-width:40rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" />
+        <PropertyColumn T="Announcement" TProperty="DateTimeOffset" Property="a => a.UpdatedAt" Title="Updated" Format="yyyy-MM-dd HH:mm" />
+    </Columns>
+</ContentListPage>
