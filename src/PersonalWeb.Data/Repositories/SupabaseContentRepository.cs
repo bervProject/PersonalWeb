@@ -70,9 +70,23 @@ public class SupabaseContentRepository<T> : IContentRepository<T>, IContentUpser
 
         return ExecuteAsync<object?>(async () =>
         {
-            await _client.From<T>()
-                .OnConflict("legacy_object_id")
-                .Upsert(item, cancellationToken: ct);
+            // Upsert would send the unset Guid.Empty id and collide on the primary key,
+            // so look the row up by legacy id and then update it or insert it.
+            var existing = await _client.From<T>()
+                .Filter("legacy_object_id", Supabase.Postgrest.Constants.Operator.Equals, item.LegacyObjectId)
+                .Limit(1)
+                .Get(ct);
+            var current = existing.Models.FirstOrDefault();
+            if (current is null)
+            {
+                await _client.From<T>().Insert(item, cancellationToken: ct);
+            }
+            else
+            {
+                item.Id = current.Id;
+                await _client.From<T>().Update(item, cancellationToken: ct);
+            }
+
             return null;
         });
     }
