@@ -4063,7 +4063,7 @@ __metadata:
     jsdom: "npm:^29.1.1"
     moment: "npm:^2.30.1"
     pinia: "npm:^4.0.3"
-    prettier: "npm:^3.9.5"
+    prettier: "npm:^3.10.3"
     sass: "npm:^1.101.0"
     start-server-and-test: "npm:^3.0.12"
     typescript: "npm:~6.0.3"
@@ -4443,12 +4443,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"prettier@npm:^3.9.5":
-  version: 3.9.5
-  resolution: "prettier@npm:3.9.5"
+"prettier@npm:^3.10.3":
+  version: 3.10.3
+  resolution: "prettier@npm:3.10.3"
   bin:
     prettier: bin/prettier.cjs
-  checksum: 10/b6587f1582ba653ce5207ee227aff646500e5098646931088f176d1ab090b1f47d5a333f1facd634e9aa7dcb15c45940e2cec13a5962534cf0200617517b67b6
+  checksum: 10/45b173b97062db81e82d58d46ee6d88c6053d6607973aa22fa86e33e9ec6fcc52fa52bb2314053c9665766df3e58b264945ec095e8325df3e1f26b7a40ff8947
   languageName: node
   linkType: hard
 
