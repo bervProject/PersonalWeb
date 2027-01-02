@@ -438,41 +438,41 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@intlify/core-base@npm:11.4.6":
-  version: 11.4.6
-  resolution: "@intlify/core-base@npm:11.4.6"
+"@intlify/core-base@npm:11.7.3":
+  version: 11.7.3
+  resolution: "@intlify/core-base@npm:11.7.3"
   dependencies:
-    "@intlify/devtools-types": "npm:11.4.6"
-    "@intlify/message-compiler": "npm:11.4.6"
-    "@intlify/shared": "npm:11.4.6"
-  checksum: 10/7318a591606f07bf6fcf62274357b15ea64ba78d9134b258d7d8646bcc2ebf8de2861d2a860a92a215a3aadf13caf6dcb4a4252d9598d3cad4d45f6ecad85001
+    "@intlify/devtools-types": "npm:11.7.3"
+    "@intlify/message-compiler": "npm:11.7.3"
+    "@intlify/shared": "npm:11.7.3"
+  checksum: 10/7fc1d193945c7a7ef279897ad61537ac34ebcd2943e96f41e41e3838c0e96e0488aaa59c44347cb0cb3df6be3912807b2fb1898fb334a0400b1abed3266fea90
   languageName: node
   linkType: hard
 
-"@intlify/devtools-types@npm:11.4.6":
-  version: 11.4.6
-  resolution: "@intlify/devtools-types@npm:11.4.6"
+"@intlify/devtools-types@npm:11.7.3":
+  version: 11.7.3
+  resolution: "@intlify/devtools-types@npm:11.7.3"
   dependencies:
-    "@intlify/core-base": "npm:11.4.6"
-    "@intlify/shared": "npm:11.4.6"
-  checksum: 10/d63455f41204dc7406c3facc9aca488ca47ed675f150e0990064570354d2f06853f292ad9c8b8140a635571d7e2042e5dc664a98946afd8190c50dce55b387bb
+    "@intlify/core-base": "npm:11.7.3"
+    "@intlify/shared": "npm:11.7.3"
+  checksum: 10/1905c3d9f8b5f937a027d48b197ac781646a04f03e79042cba76e76b31b512755556c01833da5acca3435145a2825ef0db5029e43e1e4f98b0f599d06e2db7e6
   languageName: node
   linkType: hard
 
-"@intlify/message-compiler@npm:11.4.6":
-  version: 11.4.6
-  resolution: "@intlify/message-compiler@npm:11.4.6"
+"@intlify/message-compiler@npm:11.7.3":
+  version: 11.7.3
+  resolution: "@intlify/message-compiler@npm:11.7.3"
   dependencies:
-    "@intlify/shared": "npm:11.4.6"
-    source-map-js: "npm:^1.0.2"
-  checksum: 10/671e9352b7859cff7e610d061b4c993d86553466587572e41efa9301cea61eabd688673d12f122419d6ef31507410d9eabfeb92d423d814cc66b6167b0c890d2
+    "@intlify/shared": "npm:11.7.3"
+    source-map-js: "npm:^1.2.2"
+  checksum: 10/4f0c2d346103c6c7a05c1d385276f12509851cc2c916d8623d64d0205110d65e5aeeac0c8f67f2d97be1820cf107a6103216d55073ad2e4df91c074db9c724d8
   languageName: node
   linkType: hard
 
-"@intlify/shared@npm:11.4.6":
-  version: 11.4.6
-  resolution: "@intlify/shared@npm:11.4.6"
-  checksum: 10/743271f32f4cb53d024a59771ed7f99c5eb6826784945ca387924bd7427251146b8efa9fd86862af0967db616f59f2356aa072c845abcef9e32926e6d91b9e0e
+"@intlify/shared@npm:11.7.3":
+  version: 11.7.3
+  resolution: "@intlify/shared@npm:11.7.3"
+  checksum: 10/4fb9aa1bf4afa11ef05fd6a9a2daa0e4e2f75c04558f49b511de082b98792ad3a15859d1c837ca8399bbaced0c7985ce0a9e30861cfee3150fa6711d9fb5f976
   languageName: node
   linkType: hard
 
@@ -4070,7 +4070,7 @@ __metadata:
     vite: "npm:^8.1.5"
     vitest: "npm:^4.1.10"
     vue: "npm:^3.5.40"
-    vue-i18n: "npm:^11.4.6"
+    vue-i18n: "npm:^11.7.3"
     vue-meta: "npm:^2.4.0"
     vue-router: "npm:^5.2.0"
     vue-tsc: "npm:^3.3.7"
@@ -4819,10 +4819,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"source-map-js@npm:>=0.6.2 <2.0.0, source-map-js@npm:^1.0.2, source-map-js@npm:^1.2.1":
+"source-map-js@npm:>=0.6.2 <2.0.0, source-map-js@npm:^1.2.1":
   version: 1.2.1
   resolution: "source-map-js@npm:1.2.1"
   checksum: 10/ff9d8c8bf096d534a5b7707e0382ef827b4dd360a577d3f34d2b9f48e12c9d230b5747974ee7c607f0df65113732711bb701fe9ece3c7edbd43cb2294d707df3
+  languageName: node
+  linkType: hard
+
+"source-map-js@npm:^1.2.2":
+  version: 1.3.0
+  resolution: "source-map-js@npm:1.3.0"
+  checksum: 10/69446094b672c6f6117282462f8b4c97d6cc4a03ef376b14cc1ce7f35e10931bb4cc5e03dffcc6477692653bf88e1597d613bf714683e6815f492ed6aed062f2
   languageName: node
   linkType: hard
 
@@ -5502,17 +5509,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"vue-i18n@npm:^11.4.6":
-  version: 11.4.6
-  resolution: "vue-i18n@npm:11.4.6"
+"vue-i18n@npm:^11.7.3":
+  version: 11.7.3
+  resolution: "vue-i18n@npm:11.7.3"
   dependencies:
-    "@intlify/core-base": "npm:11.4.6"
-    "@intlify/devtools-types": "npm:11.4.6"
-    "@intlify/shared": "npm:11.4.6"
+    "@intlify/core-base": "npm:11.7.3"
+    "@intlify/devtools-types": "npm:11.7.3"
+    "@intlify/shared": "npm:11.7.3"
     "@vue/devtools-api": "npm:^6.5.0"
   peerDependencies:
     vue: ^3.0.0
-  checksum: 10/b7d1cdff21d787578dcaf925a86e2bb746de4fe21937cf3140f4de5cf730178bb51cc0d676a6bb14f3896657966f5a65119091c4103f20448eb72b7adb37b8be
+  checksum: 10/dfbea7f7699646da84ab2f7f8c35ea214d6e685180b26db58faf23e3148e1810ae4eef4a9547466028b942f68b361897d506aeb2ee54bd65bf35e5c2444097ce
   languageName: node
   linkType: hard
 
